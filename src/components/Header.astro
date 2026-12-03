@@ -1,0 +1,140 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONE_DISPLAY, PHONE_HREF, EMAIL, mailto } from "../data/site";
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+---
+<header class="hdr" data-header>
+  <div class="container hdr__bar">
+    <a class="hdr__logo" href="#top" aria-label="KIM Medical — на початок сторінки">
+      <img src="/img/kim-logo.svg" width="209" height="90" alt="KIM Medical — на крок попереду" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи головної" data-rec="U-R005">
+      <ul data-spy-list>
+        {NAV.map((n) => (
+          <li><a href={`${prefix}#${n.id}`} data-spy-link={n.id} data-rec={"rec" in n ? n.rec : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <span class="hdr__dot" data-spy-dot aria-hidden="true"></span>
+    </nav>
+
+    <a class="hdr__phone num" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+    <a class="btn hdr__cta" href={`${prefix}#kontakty`}>Отримати консультацію</a>
+
+    <a class="btn hdr__call" href={PHONE_HREF} data-rec="U-R001">
+      <Icon name="phone" />
+      <span class="visually-hidden">Зателефонувати {PHONE_DISPLAY}</span>
+    </a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="mmenu" data-menu-toggle>
+      <span class="hdr__burger-open"><Icon name="menu" size={24} /></span>
+      <span class="hdr__burger-close"><Icon name="close" size={24} /></span>
+      <span class="visually-hidden" data-menu-label>Відкрити меню</span>
+    </button>
+  </div>
+
+  <div class="mmenu" id="mmenu" data-menu hidden>
+    <div class="container mmenu__inner">
+      <nav aria-label="Розділи головної (мобільне меню)">
+        <ul class="mmenu__list">
+          {NAV.map((n) => (<li><a href={`${prefix}#${n.id}`} data-menu-link>{n.label}</a></li>))}
+        </ul>
+      </nav>
+      <div class="mmenu__contacts">
+        <a class="mmenu__phone num" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+        <a class="link-act" href={mailto("Запит з сайту")}><Icon name="mail" />{EMAIL}</a>
+      </div>
+      <div class="mmenu__future">
+        <FutureLink>Пошук по каталогу</FutureLink>
+        <FutureLink>Про компанію</FutureLink>
+        <FutureLink>EN</FutureLink>
+        <FutureLink>RU</FutureLink>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+  .hdr__bar {
+    height: var(--header-h);
+    display: flex; align-items: center; gap: var(--s-4);
+  }
+  .hdr__logo { display: block; flex: none; margin-inline-end: auto; border-radius: var(--radius); }
+  .hdr__logo img { height: 42px; width: auto; }
+
+  .hdr__nav, .hdr__phone, .hdr__cta { display: none; }
+
+  .hdr__call {
+    width: 48px; min-height: 48px; height: 48px; padding: 0; border-radius: 50%;
+  }
+  .hdr__burger {
+    display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0;
+    border: var(--hairline) solid var(--color-control); border-radius: 50%;
+    background: transparent; color: var(--color-text); cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .hdr__burger:hover { background: var(--color-surface); }
+  .hdr__burger:active { transform: translateY(1px); }
+  .hdr__burger-close { display: none; }
+  .hdr__burger[aria-expanded="true"] .hdr__burger-open { display: none; }
+  .hdr__burger[aria-expanded="true"] .hdr__burger-close { display: block; }
+  :global(html:not(.js)) .hdr__burger { display: none; }
+
+  .mmenu {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    background: var(--color-bg); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .mmenu[hidden] { display: none; }
+  .mmenu__inner { display: grid; gap: var(--s-6); padding-block: var(--s-5) var(--s-8); }
+  .mmenu__list { list-style: none; border-top: var(--hairline) solid var(--color-rule); }
+  .mmenu__list a {
+    display: flex; align-items: center; min-height: 56px;
+    border-bottom: var(--hairline) solid var(--color-rule);
+    font: 600 var(--text-title)/1.1 var(--font-display); text-decoration: none;
+  }
+  .mmenu__list a:active { transform: translateY(1px); }
+  .mmenu__contacts { display: grid; gap: var(--s-2); justify-items: start; }
+  .mmenu__phone {
+    font: 600 clamp(1.75rem, 1rem + 4vw, 2.5rem)/1.1 var(--font-display);
+    color: var(--color-text); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center;
+  }
+  .mmenu__future { display: flex; flex-wrap: wrap; column-gap: var(--s-5); row-gap: var(--s-1); }
+
+  @media (min-width: 60rem) {
+    .hdr__bar { gap: var(--s-5); }
+    .hdr__logo { margin-inline-end: 0; }
+    .hdr__logo img { height: 52px; }
+    .hdr__nav { display: block; position: relative; margin-inline: auto; }
+    .hdr__nav ul { display: flex; gap: clamp(12px, 0.2rem + 1.2vw, 28px); list-style: none; }
+    .hdr__nav a {
+      display: inline-flex; align-items: center; min-height: 48px;
+      font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+      color: var(--color-text);
+    }
+    .hdr__nav a:hover { color: var(--color-accent); }
+    .hdr__nav a[aria-current="true"] { color: var(--color-text); }
+    .hdr__dot {
+      position: absolute; left: 0; bottom: 2px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--color-accent); pointer-events: none;
+      transform: translateX(var(--spy-x, 0px));
+      transition: transform var(--dur-nav) var(--ease-in-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    :global(.js) .hdr__dot:not(.is-on) { opacity: 0; }
+    .hdr__dot.no-anim { transition: none; }
+    .hdr__phone {
+      display: inline-flex; align-items: center; min-height: 48px; flex: none;
+      font: 600 1.0625rem/1 var(--font-display); text-decoration: none; white-space: nowrap;
+    }
+    .hdr__phone:hover { color: var(--color-accent); }
+    .hdr__call, .hdr__burger, .mmenu { display: none; }
+  }
+  @media (min-width: 80rem) {
+    .hdr__cta { display: inline-flex; min-height: 48px; }
+  }
+</style>

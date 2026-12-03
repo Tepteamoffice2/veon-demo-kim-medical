@@ -1,0 +1,103 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_HREF, mailto } from "../data/site";
+// B-F006 (консультації, поставка, монтаж, сервіс і гарантія у власному сервісному центрі), B-F007 (навчання).
+const STEPS = [
+  { verb: "Підбір", text: "Консультація і підбір обладнання для відділення або всієї клініки." },
+  { verb: "Поставка", text: "Поставка обладнання від виробників, з якими працюємо." },
+  { verb: "Монтаж", text: "Монтаж обладнання в клініці силами нашої команди." },
+  { verb: "Сервіс", text: "Сервісне й гарантійне обслуговування у власному сервісному центрі." },
+  { verb: "Навчання", text: "Навчання персоналу в KIM International Training Center." },
+];
+const HERE = 3; // «Сервіс» — the step this block is about
+---
+<section id="servis" class="cyc" aria-labelledby="cyc-title">
+  <div class="container">
+    <div class="cyc__head">
+      <h2 id="cyc-title">Повний цикл</h2>
+      <p class="cyc__line">Від першої консультації до обслуговування — один постачальник і одна лінія зв’язку.</p>
+    </div>
+
+    <div class="cyc__track" data-play>
+      <span class="cyc__rail" aria-hidden="true"></span>
+      <span class="cyc__runner" aria-hidden="true"><span class="cyc__ball"></span></span>
+      <ol class="cyc__steps">
+        {STEPS.map((s, i) => (
+          <li class:list={["cyc__step", { "is-here": i === HERE }]} style={`--i:${i}`}>
+            <span class="cyc__pin" aria-hidden="true"></span>
+            <h3>{s.verb}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="cyc__actions">
+      <a class="link-act" href={PHONE_HREF}><Icon name="phone" />Звернутися в сервіс</a>
+      <a class="link-act" href={mailto("Запит: Сервіс")}><Icon name="mail" />Написати в сервіс</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cyc { padding-block: var(--section-gap); }
+  .cyc__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); }
+  .cyc__head h2 { font-size: var(--text-h2); }
+  .cyc__line { font-size: var(--text-lead); color: var(--color-muted); max-width: 34em; }
+
+  /* 390: vertical line on the left */
+  .cyc__track { position: relative; padding-left: var(--s-6); }
+  .cyc__rail {
+    position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--color-control);
+    transform-origin: top;
+  }
+  .cyc__runner { display: none; }
+  .cyc__steps { list-style: none; display: grid; gap: var(--s-5); }
+  .cyc__step { position: relative; display: grid; gap: var(--s-1); align-content: start; }
+  .cyc__pin {
+    position: absolute; left: calc(-1 * var(--s-6) + 2px); top: 8px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--color-bg); border: 1.5px solid var(--color-control);
+  }
+  .cyc__step.is-here .cyc__pin { left: calc(-1 * var(--s-6) - 2px); top: 4px; width: 19px; height: 19px; border: 0; background: var(--color-accent); }
+  .cyc__step h3 { font-size: var(--text-step); }
+  .cyc__step p { color: var(--color-muted); }
+
+  .cyc__actions { display: flex; flex-wrap: wrap; column-gap: var(--s-6); row-gap: 0; margin-top: var(--s-6); }
+
+  /* motion (JS adds .is-played; without JS or with reduced motion everything is in place) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .cyc__track:not(.is-played) .cyc__rail { transform: scaleY(0); }
+    .cyc__rail { transition: transform 500ms var(--ease-out); }
+  }
+
+  @media (min-width: 60rem) {
+    .cyc__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .cyc__head h2 { grid-column: 1 / span 5; }
+    .cyc__line { grid-column: 7 / span 6; }
+
+    .cyc__track { padding-left: 0; padding-top: var(--s-7); }
+    .cyc__rail { left: 0; right: 0; top: 18px; bottom: auto; width: auto; height: 1px; transform-origin: left; }
+    .cyc__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .cyc__step { padding-right: var(--s-3); gap: var(--s-2); }
+    .cyc__pin, .cyc__step.is-here .cyc__pin {
+      left: 0; top: calc(-1 * var(--s-7) + 12px); width: 13px; height: 13px;
+      background: var(--color-bg); border: 1.5px solid var(--color-control);
+    }
+    /* the red circle lives on a full-width runner, so it can travel across the stops */
+    .cyc__runner {
+      display: block; position: absolute; left: 0; right: 0; top: 8px; height: 21px; pointer-events: none; z-index: 1;
+      transform: translateX(var(--runner-x, 0%));
+    }
+    .cyc__ball { position: absolute; left: -4px; top: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--color-accent); }
+    .cyc__track { --runner-x: calc((100% + var(--gutter)) * 0.6); }
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .cyc__track:not(.is-played) .cyc__rail { transform: scaleX(0); }
+    .cyc__rail { transition: transform var(--dur-line) var(--ease-out); }
+    :global(.js) .cyc__track:not(.is-played) .cyc__runner { transform: translateX(0%); }
+    .cyc__runner { transition: transform var(--dur-line) var(--ease-in-out) 300ms; }
+    :global(.js) .cyc__track:not(.is-played) .cyc__pin { transform: scale(0); }
+    .cyc__pin { transition: transform var(--dur-short) var(--ease-out); transition-delay: calc(var(--i) * 80ms + 150ms); }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import RouteStep from "./RouteStep.astro";
+import { COURSES, PHONE_HREF, PHONE_DISPLAY, mailto } from "../data/site";
+import training from "../assets/img/training-sim.jpg";
+// B-F007, company.products_services[3]; «понад 300 лікарів» — B-F003. No dates or prices: B-I011.
+---
+<section id="navchannya" class="edu" aria-labelledby="edu-title" data-rec="S-R013">
+  <div class="container">
+    <div class="edu__top">
+      <figure class="edu__photo">
+        <Picture
+          src={training}
+          alt="Лікарі відпрацьовують реанімаційні дії на манекені-симуляторі"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          widths={[412, 824, 1335]}
+          sizes="(min-width: 85rem) 760px, (min-width: 60rem) 55vw, 100vw"
+          loading="lazy"
+          decoding="async"
+          data-rec="P-R001"
+        />
+      </figure>
+
+      <div class="edu__info">
+        <h2 id="edu-title">KIM International Training Center</h2>
+        <RouteStep step={5} label="Крок 5 з 5: навчання персоналу" />
+        <p class="edu__lead">Інноваційний симуляційний центр для навчання та вдосконалення навичок лікарів.</p>
+        <p class="edu__figure"><span class="num">Понад 300</span> лікарів навчаються на симуляторах — за даними компанії</p>
+        <ul class="edu__facts">
+          <li>Лапароскопічні тренажери Laparo</li>
+          <li>Викладачі — хірурги вищої категорії</li>
+          <li>Сертифікати й бали БПР</li>
+          <li>Стажування за кордоном</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="edu__courses">
+      <h3 class="edu__sub">Курси</h3>
+      <ol class="edu__list">
+        {COURSES.map((c) => <li><span class="edu__course">{c}</span></li>)}
+      </ol>
+      <p class="edu__note">Розклад і вартість — за телефоном <a class="num" href={PHONE_HREF}>{PHONE_DISPLAY}</a></p>
+      <div class="edu__actions">
+        <a class="link-act" href={mailto("Запит: Навчання")}><Icon name="mail" />Записатися на курс</a>
+        <FutureLink>Усі курси</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu { padding-block: var(--section-gap); border-top: var(--hairline) solid var(--color-rule); }
+  .edu__top { display: grid; gap: var(--s-5); }
+  .edu__photo { margin: 0; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 3; background: var(--color-rule); }
+  .edu__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .edu__info { display: grid; gap: var(--s-4); align-content: center; }
+  .edu__info h2 { font-size: var(--text-h2); }
+  .edu__lead { font-size: var(--text-lead); line-height: 1.5; }
+  .edu__figure { color: var(--color-muted); }
+  .edu__figure .num { color: var(--color-text); font: 600 var(--text-title)/1.1 var(--font-display); display: block; margin-bottom: var(--s-1); }
+  .edu__facts { list-style: none; border-top: var(--hairline) solid var(--color-rule); }
+  .edu__facts li { padding-block: var(--s-2); border-bottom: var(--hairline) solid var(--color-rule); }
+
+  .edu__courses { margin-top: var(--s-7); }
+  .edu__sub { font-size: var(--text-title); margin-bottom: var(--s-4); }
+  .edu__list { list-style: none; counter-reset: c; border-top: var(--hairline) solid var(--color-text); }
+  .edu__list li {
+    counter-increment: c; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline;
+    padding-block: var(--s-3); border-bottom: var(--hairline) solid var(--color-rule);
+  }
+  .edu__list li::before { content: counter(c); color: var(--color-muted); font: 500 var(--text-body)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .edu__course { font: 500 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.3 var(--font-display); }
+  .edu__note { margin-top: var(--s-4); color: var(--color-muted); }
+  .edu__note a { color: var(--color-text); font-weight: 500; white-space: nowrap; text-underline-offset: 0.2em; }
+  .edu__actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-6); row-gap: 0; margin-top: var(--s-2); }
+
+  @media (min-width: 60rem) {
+    .edu__top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .edu__photo { grid-column: 1 / span 7; }
+    .edu__info { grid-column: 8 / span 5; padding-left: var(--s-5); }
+    .edu__courses { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: var(--s-9); }
+    .edu__sub { grid-column: 1 / span 3; }
+    .edu__list { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .edu__note, .edu__actions { grid-column: 4 / span 9; }
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_HREF, CSV_DATE, mailto, daysUntilCsv, daysLeftText } from "../data/site";
+const days = daysUntilCsv();
+const before = days > 0;
+---
+<section id="csv" class="csv on-dark" aria-labelledby="csv-title" data-rec="U-R004,S-R012" data-csv-state={before ? "before" : "after"}>
+  <div class="container csv__grid">
+    <div class="csv__date">
+      <p class="csv__num num" aria-hidden="true">{CSV_DATE.label}</p>
+      <p class="csv__left num" data-csv-before data-csv-days>{before ? daysLeftText(days) : ""}</p>
+    </div>
+
+    <div class="csv__body">
+      <h2 id="csv-title">Проєкт ЦСВ під ключ</h2>
+      <p class="csv__lead" data-csv-before>
+        З <span class="num">{CSV_DATE.label}</span> — нові вимоги до стерилізації. Готуємо для клініки
+        індивідуальний проєкт центрального стерилізаційного відділення під ключ.
+      </p>
+      <p class="csv__lead" data-csv-after>
+        Нові вимоги до стерилізації діють з <span class="num">{CSV_DATE.label}</span>. Готуємо для клініки
+        індивідуальний проєкт центрального стерилізаційного відділення під ключ.
+      </p>
+      <p class="csv__text">
+        Проєкт веде та сама команда, що й усе оснащення: підбір, поставка, монтаж, сервіс і навчання
+        персоналу. Стерилізаційне обладнання — у напрямі «Медичне обладнання».
+      </p>
+      <div class="csv__actions">
+        <a class="btn" href={PHONE_HREF}><Icon name="phone" />Отримати проєкт ЦСВ</a>
+        <a class="link-act" href={mailto("Запит: Проєкт ЦСВ")}>Написати про ЦСВ <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .csv {
+    background: var(--color-dark); color: var(--color-on-dark);
+    padding-block: var(--s-9);
+  }
+  .csv__grid { display: grid; gap: var(--s-6); }
+  .csv__date { display: grid; gap: var(--s-3); align-content: start; }
+  .csv__num {
+    font: 600 var(--text-num)/0.95 var(--font-display); letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .csv__left { color: var(--color-on-dark-muted); font-size: var(--text-lead); }
+  .csv__body { display: grid; gap: var(--s-4); align-content: start; }
+  .csv__body h2 { font-size: var(--text-h2); }
+  .csv__lead { font-size: var(--text-lead); line-height: 1.5; }
+  .csv__text { color: var(--color-on-dark-muted); }
+  .csv__actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-6); row-gap: var(--s-2); margin-top: var(--s-3); }
+
+  @media (max-width: 39.99rem) {
+    .csv { padding-block: var(--s-8); }
+    .csv__actions .btn { width: 100%; }
+  }
+
+  @media (min-width: 60rem) {
+    .csv { padding-block: var(--s-10); }
+    .csv__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .csv__date { grid-column: 1 / span 7; }
+    .csv__body { grid-column: 8 / span 5; gap: var(--s-5); }
+  }
+</style>

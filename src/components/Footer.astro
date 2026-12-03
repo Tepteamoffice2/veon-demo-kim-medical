@@ -1,0 +1,86 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { NAV, PHONE_HREF, PHONE_DISPLAY, EMAIL, FACEBOOK, INSTAGRAM, mailto } from "../data/site";
+const year = new Date().getFullYear();
+const CATALOG = ["Медичне обладнання", "Реабілітаційне обладнання", "Симуляційне обладнання", "Акційні товари", "Про компанію", "Блог"];
+---
+<footer class="ftr on-dark">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top" aria-label="KIM Medical — на початок сторінки">
+        <img src="/img/kim-logo-inverse.svg" width="209" height="90" alt="KIM Medical — на крок попереду" />
+      </a>
+      <p class="ftr__name">KIM Medical</p>
+      <a class="ftr__phone num" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+      <a class="ftr__mail" href={mailto("Запит з сайту")}>{EMAIL}</a>
+      <ul class="ftr__social">
+        <li><a href={FACEBOOK} rel="noopener" target="_blank" data-rec="S-R014"><Icon name="facebook" /><span>Facebook</span><span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+        <li><a href={INSTAGRAM} rel="noopener" target="_blank" data-rec="S-R014"><Icon name="instagram" /><span>Instagram</span><span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      </ul>
+    </div>
+
+    <nav class="ftr__col" aria-label="Розділи головної (підвал)">
+      <p class="ftr__head">На сторінці</p>
+      <ul>{NAV.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+    </nav>
+
+    <div class="ftr__col">
+      <p class="ftr__head">Каталог і компанія</p>
+      <ul>{CATALOG.map((c) => <li><FutureLink>{c}</FutureLink></li>)}</ul>
+    </div>
+  </div>
+
+  <div class="container ftr__legal">
+    <p>© {year} KIM Medical</p>
+    <ul>
+      <li><FutureLink>Доставка і оплата</FutureLink></li>
+      <li><FutureLink>Повернення та обмін</FutureLink></li>
+      <li><FutureLink>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink class="future-link--end">EN</FutureLink></li>
+      <li><FutureLink class="future-link--end">RU</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-dark); color: var(--color-on-dark); padding-block: var(--s-8) var(--s-5); }
+  .ftr__grid { display: grid; gap: var(--s-6); }
+  .ftr__brand { display: grid; gap: var(--s-2); justify-items: start; }
+  .ftr__logo { border-radius: var(--radius); margin-bottom: var(--s-3); }
+  .ftr__logo img { height: 52px; width: auto; }
+  .ftr__name { color: var(--color-on-dark-muted); }
+  .ftr__phone { font: 600 var(--text-title)/1.1 var(--font-display); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__mail, .ftr__col a { text-underline-offset: 0.2em; }
+  .ftr__mail { min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__phone:hover, .ftr__mail:hover, .ftr__col a:hover, .ftr__social a:hover { color: var(--color-on-dark); text-decoration-color: var(--color-accent); }
+  .ftr__social { list-style: none; display: flex; gap: var(--s-5); }
+  .ftr__social a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; text-underline-offset: 0.2em; }
+  .ftr__social :global(svg) { width: 20px; height: 20px; }
+
+  .ftr__head { color: var(--color-on-dark-muted); font-size: var(--text-sm); margin-bottom: var(--s-2); }
+  .ftr__col ul { list-style: none; display: grid; }
+  .ftr__col li { min-height: 44px; display: flex; align-items: center; }
+
+  .ftr__legal {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s-6); row-gap: var(--s-2);
+    margin-top: var(--s-7); padding-top: var(--s-4); border-top: var(--hairline) solid var(--color-rule-dark);
+    font-size: var(--text-sm); color: var(--color-on-dark-muted);
+  }
+  .ftr__legal ul { list-style: none; display: flex; flex-wrap: wrap; column-gap: var(--s-5); row-gap: 0; }
+
+  @media (max-width: 59.99rem) {
+    .ftr { padding-bottom: calc(var(--s-5) + 72px + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 40rem) {
+    .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .ftr__brand { grid-column: 1 / -1; }
+  }
+  @media (min-width: 60rem) {
+    .ftr { padding-block: var(--s-9) var(--s-6); }
+    .ftr__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ftr__brand { grid-column: 1 / span 5; }
+    .ftr__col:nth-of-type(1) { grid-column: 7 / span 3; }
+    .ftr__col:nth-of-type(2), .ftr__col + .ftr__col { grid-column: 10 / span 3; }
+  }
+</style>

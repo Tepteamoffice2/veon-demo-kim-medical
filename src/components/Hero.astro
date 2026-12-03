@@ -1,0 +1,171 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_DISPLAY, PHONE_HREF, CSV_DATE, daysUntilCsv, daysLeftText } from "../data/site";
+const days = daysUntilCsv();
+const before = days > 0;
+const H1 = "Медичне обладнання для клінік — від підбору до навченого лікаря";
+const STOPS = [
+  { label: "Підбір", href: "#napryamy" },
+  { label: "Поставка", href: "#servis" },
+  { label: "Монтаж", href: "#servis" },
+  { label: "Сервіс", href: "#servis" },
+  { label: "Навчання", href: "#navchannya" },
+];
+---
+<section id="hero" class="hero" data-rec="U-R003,P-R002">
+  <div class="container hero__grid">
+    <a class="hero__strip on-dark" href="#csv" data-rec="U-R004,S-R012" data-csv-state={before ? "before" : "after"}>
+      <span class="hero__strip-text">
+        <span data-csv-before><span class="num">З {CSV_DATE.label}</span> — нові вимоги до стерилізації.</span>
+        <span data-csv-after>Нові вимоги до стерилізації діють з <span class="num">{CSV_DATE.label}</span>.</span>
+        <span class="hero__strip-cta">Проєкт ЦСВ</span>
+      </span>
+      <Icon name="arrow" />
+    </a>
+
+    <div class="hero__main">
+      <h1 class="hero__title" data-rec="SEO-R004">{H1}</h1>
+      <p class="hero__lead">
+        З 2008 року постачаємо медичне, реабілітаційне й симуляційне обладнання, монтуємо його,
+        обслуговуємо у власному сервісному центрі та навчаємо персонал.
+      </p>
+      <div class="hero__actions">
+        <a class="btn hero__call" href={PHONE_HREF}>
+          <Icon name="phone" />
+          <span class="hero__call-word">Зателефонувати</span>
+          <span class="num">{PHONE_DISPLAY}</span>
+        </a>
+        <a class="link-act" href="#napryamy">Обрати напрям <Icon name="arrow" /></a>
+      </div>
+    </div>
+
+    <aside class="hero__plate on-dark" aria-labelledby="plate-title" data-rec="U-R004,S-R012" data-csv-state={before ? "before" : "after"}>
+      <div class="plate__body" id="plate-title">
+        <span class="plate__date num"><span class="visually-hidden">Дата: </span>{CSV_DATE.label}</span>
+        <span class="plate__text" data-csv-before>нові вимоги до стерилізації</span>
+        <span class="plate__text" data-csv-after>нові вимоги до стерилізації вже діють</span>
+        <span class="plate__left num" data-csv-before data-csv-days>{before ? daysLeftText(days) : ""}</span>
+      </div>
+      <a class="link-act" href="#csv">Проєкт ЦСВ під ключ <Icon name="arrow" /></a>
+    </aside>
+  </div>
+
+  <div class="container">
+    <nav class="route" aria-label="Маршрут оснащення клініки">
+      <ol class="route__list">
+        {STOPS.map((s, i) => (
+          <li class:list={["route__stop", { "is-here": i === 0 }]}>
+            <a href={s.href}>
+              <span class="route__pin" aria-hidden="true"></span>
+              <span>{s.label}</span>
+              {i === 0 && <span class="visually-hidden">(перший крок)</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-5) var(--s-2); }
+  .hero__grid { display: grid; gap: var(--s-5); }
+
+  /* 390: dark strip over H1 */
+  .hero__strip {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-3) var(--s-4); min-height: 48px; border-radius: var(--radius);
+    background: var(--color-dark); color: var(--color-on-dark); text-decoration: none;
+    font-size: 0.9375rem; line-height: 1.35;
+  }
+  .hero__strip-cta { color: var(--color-on-dark); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+  .hero__strip :global(svg) { width: 20px; height: 20px; flex: none; }
+  .hero__strip:active { transform: translateY(1px); }
+
+  .hero__main { display: grid; gap: var(--s-5); align-content: center; }
+  .hero__title {
+    font-size: var(--text-h1); line-height: var(--lh-tight); letter-spacing: -0.01em; max-width: 15.5em;
+  }
+  .hero__lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); max-width: 40em; }
+  .hero__actions { display: grid; gap: var(--s-2); justify-items: start; }
+  .hero__call { width: 100%; }
+  .hero__plate { display: none; }
+
+  .route { margin-top: var(--s-5); }
+  .route__list { list-style: none; display: grid; grid-template-columns: repeat(3, max-content); column-gap: var(--s-5); row-gap: 0; }
+  .route__stop a {
+    display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px;
+    text-decoration: none; color: var(--color-muted); font-size: 0.9375rem;
+  }
+  .route__stop.is-here a { color: var(--color-text); font-weight: 500; }
+  .route__pin { display: none; }
+  .route__stop.is-here .route__pin {
+    display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent);
+  }
+  .route__stop a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @media (max-width: 22.5rem) {
+    .hero__call-word { display: none; }
+  }
+
+  @media (min-width: 40rem) {
+    .hero__call { width: auto; }
+    .hero__actions { grid-auto-flow: column; align-items: center; justify-content: start; gap: var(--s-6); }
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      min-height: calc(100svh - var(--header-h));
+      display: grid; grid-template-rows: 1fr auto;
+      padding-block: var(--s-7) var(--s-7);
+    }
+    .hero__strip { display: none; }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+      align-items: center; align-content: center;
+    }
+    .hero__main { grid-column: 1 / span 9; gap: var(--s-6); }
+    .hero__lead { max-width: 34em; }
+    .hero__plate {
+      display: grid; gap: var(--s-2); grid-column: 10 / span 3; align-self: center;
+      padding: var(--s-5); border-radius: var(--radius);
+      background: var(--color-dark); color: var(--color-on-dark);
+    }
+    .plate__body { display: grid; gap: var(--s-2); }
+    .plate__body > span:not([data-csv-after]) { display: block; }
+    .plate__date { font: 600 clamp(2rem, 0.9rem + 1.8vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.01em; }
+    .plate__text { font-size: 1.0625rem; line-height: 1.35; }
+    .plate__left { color: var(--color-on-dark-muted); font-size: var(--text-sm); }
+    .hero__plate .link-act { margin-top: var(--s-2); justify-self: start; }
+
+    .route { margin-top: var(--s-7); }
+    .route__list {
+      position: relative; max-width: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 0; padding-top: 0;
+    }
+    .route__list::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: var(--color-control);
+    }
+    .route__stop a {
+      position: relative; display: grid; justify-items: start; gap: var(--s-3); padding-top: 0;
+      font-size: 1rem;
+    }
+    .route__pin {
+      display: block; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--color-bg); border: 1.5px solid var(--color-control); margin-top: 16px;
+    }
+    .route__stop.is-here .route__pin {
+      width: 20px; height: 20px; margin-top: 12px; border: 0; background: var(--color-accent);
+    }
+  }
+
+  /* Signature motion: the red circle arrives on «Підбір». Text is never animated (LCP). */
+  @media (prefers-reduced-motion: no-preference) {
+    .route__stop.is-here .route__pin { animation: pin-arrive var(--dur-route) var(--ease-out) 200ms both; }
+  }
+  @keyframes pin-arrive {
+    from { opacity: 0; transform: translateX(-28px) scale(0.4); }
+    to { opacity: 1; transform: none; }
+  }
+
+</style>

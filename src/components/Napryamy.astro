@@ -1,0 +1,181 @@
+---
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import RouteStep from "./RouteStep.astro";
+import { mailto } from "../data/site";
+import medichne from "../assets/img/medichne.jpg";
+import reabilitaciine from "../assets/img/reabilitaciine.jpg";
+import simulyaciine from "../assets/img/simulyaciine.jpg";
+
+// Subcategories — company.business_lines[0..2]; tactical medicine — B-F009.
+const LINES = [
+  {
+    id: "medichne",
+    title: "Медичне обладнання",
+    items: ["Хірургія", "Електрохірургія", "Пластична хірургія", "Косметологія", "Стерилізація", "ЛОР", "ЕЕГ", "Лазери", "Медичні меблі та світло"],
+    img: medichne,
+    alt: "Операційна з хірургічними світильниками, стійкою і рентгенівською С-дугою",
+    extra: "",
+  },
+  {
+    id: "reabilitaciine",
+    title: "Реабілітаційне обладнання",
+    items: ["ТМС", "Нейрофідбек", "Екзоскелети", "Ексцентричні тренажери", "Бігові доріжки", "Вертикалізатори", "Підйомники"],
+    img: reabilitaciine,
+    alt: "Пацієнт займається на тренажері під наглядом реабілітолога",
+    extra: "",
+  },
+  {
+    id: "simulyaciine",
+    title: "Симуляційне обладнання",
+    items: ["Лапароскопія", "Акушерство й гінекологія", "Педіатрія та неонатологія", "ALS", "Догляд за пацієнтом", "УЗД", "Ін’єкції", "Анестезіологія", "ЛОР-хірургія"],
+    img: simulyaciine,
+    alt: "Лікарі відпрацьовують навички на манекені-симуляторі",
+    extra: "Тактична медицина: симулятори, манекени, тренажери",
+  },
+];
+
+const count = (n: number): string => {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return `${n} підкатегорія`;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} підкатегорії`;
+  return `${n} підкатегорій`;
+};
+---
+<section id="napryamy" class="napr" aria-labelledby="napr-title" data-rec="U-R010">
+  <div class="container">
+    <div class="napr__head">
+      <div class="napr__title">
+        <h2 id="napr-title">Напрями</h2>
+        <RouteStep step={1} label="Крок 1 з 5: підбір" />
+      </div>
+      <p class="napr__fact"><span class="num">Понад 20 000</span> найменувань — за даними компанії</p>
+    </div>
+
+    <ol class="napr__rows">
+      {LINES.map((l, i) => {
+        const total = l.items.length + (l.extra ? 1 : 0);
+        return (
+          <li class:list={["row", { "row--flip": i % 2 === 1 }]}>
+            <div class="row__name">
+              <h3 id={`row-${l.id}`}>{l.title}</h3>
+              <p class="row__count">{count(total)}</p>
+            </div>
+            <figure class="row__photo">
+              <Picture
+                src={l.img}
+                alt={l.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                widths={[360, 504]}
+                sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw"
+                loading="lazy"
+                decoding="async"
+                data-rec="P-R001"
+              />
+            </figure>
+            <div class="row__list">
+              {l.extra && <p class="row__extra">{l.extra}</p>}
+              <ul>
+                {l.items.map((it) => <li>{it}</li>)}
+              </ul>
+            </div>
+            <div class="row__actions">
+              <a class="link-act" href={mailto(`Запит: Обладнання — ${l.title}`)}>
+                Підібрати обладнання <Icon name="arrow" />
+              </a>
+              <FutureLink>Каталог напряму</FutureLink>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+
+    <p class="napr__promo">
+      <span>Акційні товари</span>
+      <FutureLink class="future-link--end">Переглянути акції</FutureLink>
+    </p>
+  </div>
+</section>
+
+<style>
+  .napr { padding-block: var(--section-gap); }
+  .napr__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .napr__title { display: grid; gap: var(--s-3); justify-items: start; }
+  .napr__head h2 { font-size: var(--text-h2); }
+  .napr__fact { font-size: var(--text-lead); color: var(--color-muted); }
+  .napr__fact .num { color: var(--color-text); font-weight: 500; }
+
+  .napr__rows { list-style: none; border-top: var(--hairline) solid var(--color-text); }
+  .row {
+    display: grid; gap: var(--s-5); padding-block: var(--s-6);
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+  .row__name { display: grid; gap: var(--s-2); align-content: start; }
+  .row__name h3 { font-size: var(--text-title); line-height: var(--lh-head); }
+  .row__count { color: var(--color-muted); font-size: var(--text-sm); }
+  .row__actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-5); row-gap: 0; }
+
+  .row__photo { margin: 0; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 3; background: var(--color-rule); }
+  .row__photo :global(img) {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .row__list ul {
+    list-style: none; columns: 2; column-gap: var(--gutter);
+  }
+  .row__list li {
+    break-inside: avoid; padding-block: var(--s-2); border-bottom: var(--hairline) solid var(--color-rule);
+    font-size: var(--text-body); line-height: 1.35;
+  }
+  .row__extra {
+    margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--radius);
+    background: var(--color-surface); border: var(--hairline) solid var(--color-rule);
+    font-weight: 500; line-height: 1.35;
+  }
+
+  .napr__promo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s-5);
+    padding-block: var(--s-4); border-bottom: var(--hairline) solid var(--color-rule);
+    color: var(--color-muted);
+  }
+
+  /* 390: photo smaller, beside the name, list below — each row fits about one screen. */
+  @media (max-width: 39.99rem) {
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 7.5rem); column-gap: var(--s-4); row-gap: var(--s-4); padding-block: var(--s-5); }
+    .row__name { grid-column: 1; grid-row: 1; }
+    .row__photo { grid-column: 2; grid-row: 1; align-self: start; }
+    .row__list, .row__actions { grid-column: 1 / -1; }
+    .row__list li { font-size: 0.9375rem; padding-block: var(--s-2); }
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .row__list, .row__actions { grid-column: 1 / -1; }
+    .row__list ul { columns: 3; }
+  }
+
+  @media (min-width: 60rem) {
+    .napr__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-7); }
+    .napr__title { grid-column: 1 / span 5; }
+    .napr__fact { grid-column: 7 / span 6; }
+    .row {
+      grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+      padding-block: var(--s-7); align-items: start;
+    }
+    .row { grid-template-rows: auto 1fr; }
+    .row__name { grid-column: 1 / span 4; grid-row: 1; }
+    .row__actions { grid-column: 1 / span 4; grid-row: 2; align-self: start; margin-top: var(--s-4); }
+    .row__photo { grid-column: 5 / span 4; grid-row: 1 / span 2; }
+    .row__list { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+    .row--flip .row__list { grid-column: 5 / span 4; }
+    .row--flip .row__photo { grid-column: 9 / span 4; }
+    .row__name h3 { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.5rem); }
+  }
+
+  /* hover feedback on the frame, the picture stays still */
+  .row__photo { outline: 2px solid transparent; outline-offset: 3px; transition: outline-color var(--dur-short) var(--ease-out); }
+  @media (hover: hover) {
+    .row:hover .row__photo { outline-color: var(--color-control); }
+  }
+</style>

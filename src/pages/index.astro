@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Napryamy from "../components/Napryamy.astro";
+import Csv from "../components/Csv.astro";
+import Servis from "../components/Servis.astro";
+import Brendy from "../components/Brendy.astro";
+import Navchannya from "../components/Navchannya.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { PHONE_DISPLAY, EMAIL, FACEBOOK, INSTAGRAM } from "../data/site";
+
+const title = "Медичне обладнання для клінік і сервіс | KIM Medical";
+const description =
+  "KIM Medical — медичне, реабілітаційне й симуляційне обладнання для клінік: підбір, поставка, монтаж, сервіс і навчання лікарів. Проєкт ЦСВ під ключ.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#organization",
+      name: "KIM Medical",
+      description,
+      telephone: PHONE_DISPLAY.replace(/\s/g, ""),
+      email: EMAIL,
+      foundingDate: "2008",
+      address: { "@type": "PostalAddress", addressLocality: "Київ", addressCountry: "UA" },
+      sameAs: [FACEBOOK, INSTAGRAM],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      name: "KIM Medical",
+      inLanguage: "uk",
+      publisher: { "@id": "#organization" },
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} rec="SEO-R003,SEO-R004">
+  <script slot="head" type="application/ld+json" data-rec="SEO-R004" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Napryamy />
+  <Csv />
+  <Servis />
+  <Brendy />
+  <Navchannya />
+  <Kontakty />
+  <Footer slot="footer" />
+  <MobileBar slot="end" />
+</Base>

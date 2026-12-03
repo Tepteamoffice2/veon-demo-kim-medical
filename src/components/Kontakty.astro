@@ -1,0 +1,91 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import RouteStep from "./RouteStep.astro";
+import { PHONE_HREF, PHONE_DISPLAY, EMAIL, FACEBOOK, INSTAGRAM, TOPICS, mailto } from "../data/site";
+const first = TOPICS[0];
+---
+<section id="kontakty" class="cnt" aria-labelledby="cnt-title" data-bar-stop>
+  <div class="container cnt__grid">
+    <div class="cnt__main">
+      <h2 id="cnt-title">Зв’язатися</h2>
+      <RouteStep step={0} label="Наступний крок — розмова з менеджером" />
+      <a class="cnt__phone num" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+      <p class="cnt__phone-note">Безкоштовна лінія</p>
+    </div>
+
+    <div class="cnt__side">
+      <div class="cnt__topics" data-topics>
+        <p class="cnt__label" id="topic-label">Тема листа</p>
+        <div class="cnt__seg" role="group" aria-labelledby="topic-label">
+          {TOPICS.map((t, i) => (
+            <button type="button" data-topic={t.key} aria-pressed={i === 0 ? "true" : "false"}>{t.label}</button>
+          ))}
+        </div>
+        <p class="cnt__subject">Тема: <output data-topic-out>{first.subject}</output></p>
+      </div>
+      <div class="cnt__actions">
+        <a class="btn" href={mailto(first.subject)} data-topic-mail><Icon name="mail" />Написати на e-mail</a>
+        <FutureLink note="Онлайн-заявка з’явиться в повній версії сайту">Онлайн-заявка</FutureLink>
+      </div>
+      <ul class="cnt__facts">
+        <li><Icon name="mail" /><a href={mailto("Запит з сайту")}>{EMAIL}</a></li>
+        <li><span class="cnt__city">м. Київ</span></li>
+        <li><Icon name="facebook" /><a href={FACEBOOK} rel="noopener" target="_blank" data-rec="S-R014">Facebook<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+        <li><Icon name="instagram" /><a href={INSTAGRAM} rel="noopener" target="_blank" data-rec="S-R014">Instagram<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cnt { padding-block: var(--section-gap); border-top: var(--hairline) solid var(--color-rule); }
+  .cnt__grid { display: grid; gap: var(--s-7); }
+  .cnt__main { display: grid; gap: var(--s-3); align-content: start; }
+  .cnt__main h2 { font-size: var(--text-h2); }
+  .cnt__main :global(.rstep) { justify-self: start; margin-bottom: var(--s-3); }
+  .cnt__phone {
+    justify-self: start; font: 600 var(--text-phone)/1 var(--font-display); letter-spacing: -0.02em;
+    white-space: nowrap; color: var(--color-text); text-decoration: none;
+    padding-block: var(--s-1); border-radius: var(--radius);
+    text-decoration: underline 2px; text-decoration-color: transparent; text-underline-offset: 0.12em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
+  }
+  .cnt__phone:hover { text-decoration-color: var(--color-accent); }
+  .cnt__phone:active { transform: translateY(1px); }
+  .cnt__phone-note { color: var(--color-muted); }
+
+  .cnt__side { display: grid; gap: var(--s-5); align-content: start; }
+  .cnt__label { font-weight: 500; margin-bottom: var(--s-2); }
+  .cnt__seg { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .cnt__seg button {
+    min-height: 44px; padding: 0 var(--s-4); border-radius: var(--radius);
+    border: var(--hairline) solid var(--color-control); background: transparent; color: var(--color-text);
+    font: 400 var(--text-body)/1 var(--font-body); cursor: pointer; white-space: nowrap;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .cnt__seg button:hover { background: var(--color-surface); }
+  .cnt__seg button:active { transform: translateY(1px); }
+  .cnt__seg button[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .cnt__subject { margin-top: var(--s-2); color: var(--color-muted); font-size: var(--text-sm); min-height: 1lh; }
+  :global(html:not(.js)) .cnt__topics { display: none; }
+
+  .cnt__actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-6); row-gap: var(--s-2); }
+  .cnt__facts { list-style: none; display: grid; gap: var(--s-1); border-top: var(--hairline) solid var(--color-rule); padding-top: var(--s-4); }
+  .cnt__facts li { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; }
+  .cnt__facts li :global(svg) { width: 20px; height: 20px; flex: none; color: var(--color-muted); }
+  .cnt__facts a { text-underline-offset: 0.2em; }
+  .cnt__facts a:hover { color: var(--color-accent); }
+  .cnt__city { padding-left: calc(20px + var(--s-3)); }
+
+  @media (max-width: 39.99rem) {
+    .cnt__actions .btn { width: 100%; }
+  }
+  @media (min-width: 60rem) {
+    .cnt__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .cnt__main { grid-column: 1 / -1; }
+    .cnt__side { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .cnt__topics, .cnt__actions { grid-column: 1 / span 7; }
+    .cnt__facts { grid-column: 9 / span 4; grid-row: 1 / span 2; border-top: 0; padding-top: 0; }
+  }
+</style>

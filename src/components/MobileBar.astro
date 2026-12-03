@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE_HREF, mailto } from "../data/site";
+---
+<div class="mbar" data-bar data-rec="U-R001,S-R015">
+  <a class="btn mbar__call" href={PHONE_HREF}><Icon name="phone" />Подзвонити</a>
+  <a class="mbar__mail" href={mailto("Запит з сайту")}><Icon name="mail" />Написати</a>
+</div>
+
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2);
+    padding: var(--s-2) var(--space) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: var(--hairline) solid var(--color-rule);
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  :global(.js) .mbar:not(.is-on) { transform: translateY(110%); pointer-events: none; }
+  .mbar__call { min-height: 48px; }
+  .mbar__mail {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px;
+    border: var(--hairline) solid var(--color-text); border-radius: var(--radius);
+    color: var(--color-text); text-decoration: none; font-weight: 500; white-space: nowrap;
+  }
+  .mbar__mail:active { transform: translateY(1px); }
+  .mbar :global(svg) { width: 20px; height: 20px; flex: none; }
+
+  @media (min-width: 60rem) {
+    .mbar { display: none; }
+  }
+</style>

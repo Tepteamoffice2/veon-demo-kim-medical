@@ -1,0 +1,27 @@
+---
+// Small route fragment for a section head: five stops, the red circle marks the visitor's step.
+// step 1..5 — a stop of the cycle; step 0 — the final step (contacts), only the red circle.
+interface Props { step: number; label: string; }
+const { step, label } = Astro.props;
+const stops = [1, 2, 3, 4, 5];
+---
+<p class="rstep">
+  <span class="rstep__dots" aria-hidden="true">
+    {step > 0
+      ? stops.map((s) => <span class:list={["rstep__dot", { "is-here": s === step, "is-past": s < step }]}></span>)
+      : <span class="rstep__dot is-here"></span>}
+  </span>
+  <span class="rstep__label">{label}</span>
+</p>
+
+<style>
+  .rstep { display: inline-flex; align-items: center; gap: var(--s-3); font-size: var(--text-sm); color: var(--color-muted); }
+  .rstep__dots { position: relative; display: inline-flex; align-items: center; gap: var(--s-3); }
+  .rstep__dots::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-control); }
+  .rstep__dot {
+    position: relative; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--color-bg); border: 1.5px solid var(--color-control);
+  }
+  .rstep__dot.is-past { background: var(--color-control); }
+  .rstep__dot.is-here { width: 13px; height: 13px; border: 0; background: var(--color-accent); }
+</style>

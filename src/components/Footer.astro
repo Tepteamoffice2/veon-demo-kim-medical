@@ -9,7 +9,7 @@ const CATALOG = ["Медичне обладнання", "Реабілітаці�
   <div class="container ftr__grid">
     <div class="ftr__brand">
       <a class="ftr__logo" href="#top" aria-label="KIM Medical — на початок сторінки">
-        <img src="/img/kim-logo-inverse.svg" width="209" height="90" alt="KIM Medical — на крок попереду" />
+        <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/kim-logo-inverse.svg`} width="209" height="90" alt="KIM Medical — на крок попереду" />
       </a>
       <p class="ftr__name">KIM Medical</p>
       <a class="ftr__phone num" href={PHONE_HREF}>{PHONE_DISPLAY}</a>

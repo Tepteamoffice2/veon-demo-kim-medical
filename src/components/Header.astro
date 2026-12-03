@@ -8,7 +8,7 @@ const { prefix = "" } = Astro.props;
 <header class="hdr" data-header>
   <div class="container hdr__bar">
     <a class="hdr__logo" href="#top" aria-label="KIM Medical — на початок сторінки">
-      <img src="/img/kim-logo.svg" width="209" height="90" alt="KIM Medical — на крок попереду" />
+      <img src={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/kim-logo.svg`} width="209" height="90" alt="KIM Medical — на крок попереду" />
     </a>
 
     <nav class="hdr__nav" aria-label="Розділи головної" data-rec="U-R005">
